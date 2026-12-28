@@ -6,29 +6,43 @@
 <meta name="theme-color" content="#050505">
 <title>Akash Ki Opinion — Join Telegram</title>
 <style>
-:root{color-scheme:dark;--bg:#090b10;--panel:#171a21;--muted:#9ca3af;--blue:#2997df;--line:rgba(255,255,255,.09)}
+:root{color-scheme:dark;--green:#75e65b;--green2:#38c943;--ink:#0c2023;--muted:#a8bab2}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,Arial,Helvetica,sans-serif;color:#f7f8fa}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,rgba(41,151,223,.12),transparent 42%),linear-gradient(145deg,#080a0e,#0d1118 55%,#080a0e)}
-.card{width:min(100%,390px);padding:34px 28px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(155deg,#1c2028,#15181e);border:1px solid var(--line);border-radius:23px;box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.035)}
-.logo{width:116px;height:116px;border-radius:50%;object-fit:cover;margin:0 0 20px;border:2px solid rgba(255,255,255,.72);box-shadow:0 8px 26px rgba(0,0,0,.32)}
-h1{margin:0 0 8px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.8px;color:#f8fafc}
-.tm{color:#8abfe5;font-size:13px;vertical-align:top;margin-left:3px}
-.subscribers{margin:0 0 21px;color:var(--muted);font-size:13px;letter-spacing:.1px}
-.description{font-size:14px;line-height:1.65;color:#c6cbd3;margin:0 0 22px;max-width:300px}
-.timer-wrap{width:100%;max-width:228px;margin:0 0 21px;padding:10px 14px 9px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.035);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.timer-label{margin:0;color:#aeb5c0;font-size:10px;font-weight:700;letter-spacing:.75px;text-transform:uppercase;text-align:left}
-.timer{display:flex;justify-content:center;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
-.time-box{min-width:22px;padding:2px 0;color:#f5f7fa;font-size:19px;font-weight:750;line-height:1.15;letter-spacing:.2px;transition:color .2s}
-.time-colon{font-size:17px;color:#7e8998;font-weight:600}
+html,body{margin:0;min-height:100%;font-family:Inter,Arial,Helvetica,sans-serif;color:#f5fbf6}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 15px;background:radial-gradient(ellipse at 50% 5%,rgba(49,130,48,.25),transparent 48%),linear-gradient(145deg,#07170d,#102b16 48%,#07150c)}
+.page{width:min(100%,480px);display:flex;flex-direction:column;align-items:center}
+.welcome{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#b8d6bd;font-size:12px;font-weight:800;letter-spacing:2.2px}
+.welcome:before,.welcome:after{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,#65d85a)}
+.welcome:after{transform:rotate(180deg)}
+.card{width:100%;padding:34px 28px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(155deg,rgba(15,39,43,.98),rgba(10,29,34,.98));border:1px solid rgba(117,230,91,.38);border-radius:25px;box-shadow:0 25px 75px rgba(0,0,0,.42),0 0 45px rgba(73,190,69,.07),inset 0 1px rgba(255,255,255,.04)}
+.logo{width:128px;height:128px;border-radius:50%;object-fit:cover;margin:0 0 22px;border:3px solid #75e65b;box-shadow:0 0 0 6px rgba(117,230,91,.1),0 0 28px rgba(87,222,73,.2)}
+h1{margin:0 0 10px;font-size:clamp(25px,6vw,31px);line-height:1.2;font-weight:850;letter-spacing:-.8px;color:#f6fff7}
+.tm{color:#a5e78e;font-size:13px;vertical-align:top;margin-left:3px}
+.subtitle{margin:0 0 20px;color:#b5c9bc;font-size:14px;line-height:1.6;max-width:310px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;margin:0 0 18px;border:1px solid rgba(117,230,91,.25);border-radius:30px;background:rgba(65,160,62,.12);color:#c7f5bd;font-size:10px;font-weight:800;letter-spacing:.65px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#83ec62;box-shadow:0 0 10px rgba(131,236,98,.8)}
+.timer-wrap{width:100%;max-width:225px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 21px;padding:10px 13px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.035)}
+.timer-label{margin:0;color:#a9beb1;font-size:10px;font-weight:750;letter-spacing:.8px;text-transform:uppercase}
+.timer{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.time-box{min-width:22px;color:#f4fff4;font-size:19px;font-weight:800;line-height:1.15;transition:color .2s}
+.time-colon{color:#7edb69;font-size:17px;font-weight:700}
 .timer-caption{display:none}
-.timer.urgent .time-box{color:#ff7777;animation:urgentPulse .7s ease-in-out infinite alternate}
+.timer.urgent .time-box{color:#ff8b82;animation:urgentPulse .7s ease-in-out infinite alternate}
 @keyframes urgentPulse{to{opacity:.65}}
-.join{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:250px;min-height:52px;padding:0 22px;border-radius:12px;background:linear-gradient(110deg,#1689cf,#278fd1);color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.55px;box-shadow:0 8px 20px rgba(25,137,207,.2);transition:background .2s,transform .2s,box-shadow .2s}
-.join:hover{background:linear-gradient(110deg,#117bbd,#2085c7);transform:translateY(-2px);box-shadow:0 11px 25px rgba(25,137,207,.27)}
-.join:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.telegram-icon{font-size:18px;line-height:1}
-@media(max-width:420px){.card{padding:30px 21px 26px}h1{font-size:24px}.logo{width:108px;height:108px}}
+.join{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:55px;padding:0 22px;border-radius:13px;background:linear-gradient(105deg,#39c842,#91ed61);color:#09200d;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:.25px;box-shadow:0 10px 25px rgba(62,203,65,.2),inset 0 1px rgba(255,255,255,.38);transition:transform .2s,filter .2s,box-shadow .2s}
+.join:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 13px 30px rgba(62,203,65,.28)}
+.join:focus-visible{outline:3px solid #d9ffd2;outline-offset:4px}
+.telegram-icon{font-size:19px;line-height:1}
+.helper{margin:12px 0 0;color:#829b8d;font-size:10px;letter-spacing:.15px}
+.steps-title{width:100%;margin:25px 0 12px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);color:#d9e9de;font-size:13px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}
+.step{min-height:82px;padding:11px 6px 9px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.step-num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4bcf49,#9bec67);color:#0b2510;font-size:11px;font-weight:900}
+.step-text{color:#b4c7b9;font-size:10px;line-height:1.35;font-weight:600}
+.footer{margin:17px 0 0;color:rgba(196,216,199,.55);font-size:11px;text-align:center}
+.agency{margin:36px 0 0;color:#9db19f;font-size:11px}
+.agency strong{color:#d9d99b;font-weight:800}
+@media(max-width:420px){.card{padding:29px 19px 24px;border-radius:21px}.logo{width:116px;height:116px}h1{font-size:25px}.steps{gap:7px}.step{min-height:78px;padding-left:4px;padding-right:4px}.step-text{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.join{transition:none}.timer.urgent .time-box{animation:none}}
 </style>
 <!-- Meta Pixel Code -->
@@ -50,50 +64,55 @@ src="https://www.facebook.com/tr?id=1234010304264876&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<main class="card">
-  <img class="logo" src="./Aakash.jpg" alt="Akash Ki Opinion logo" loading="eager" decoding="async">
-  <h1>Akash Ki Opinion <span class="tm">™</span></h1>
-  <p class="subscribers">Join our Telegram community</p>
-  <section class="timer-wrap" aria-label="One minute countdown">
-    <p class="timer-label">Quick join timer</p>
-    <div class="timer" id="joinTimer" role="timer" aria-live="off">
-      <span class="time-box" id="timerMinutes">01</span><span class="time-colon">:</span><span class="time-box" id="timerSeconds">00</span>
+<div class="page">
+  <p class="welcome">WELCOME TO</p>
+  <main class="card">
+    <img class="logo" src="./Aakash.jpg" alt="Akash Ki Opinion logo" loading="eager" decoding="async">
+    <h1>Akash Ki Opinion <span class="tm">™</span></h1>
+    <p class="subtitle">Your Telegram community is ready. Join the channel using the button below.</p>
+    <div class="status"><span class="status-dot"></span> TELEGRAM CHANNEL AVAILABLE</div>
+    <section class="timer-wrap" aria-label="One minute countdown">
+      <p class="timer-label">Quick join timer</p>
+      <div class="timer" id="joinTimer" role="timer" aria-live="off">
+        <span class="time-box" id="timerMinutes">01</span><span class="time-colon">:</span><span class="time-box" id="timerSeconds">00</span>
+      </div>
+      <p class="timer-caption" id="timerCaption">One-minute countdown</p>
+    </section>
+    <a class="join" href="https://t.me/+FEXP2QGYabQ3M2Zl" aria-label="Join Akash Ki Opinion Telegram channel">
+      <span class="telegram-icon" aria-hidden="true">➤</span>
+      <span>JOIN TELEGRAM CHANNEL</span>
+    </a>
+    <p class="helper">Tap the button to open Telegram and join.</p>
+    <h2 class="steps-title">How to join</h2>
+    <div class="steps">
+      <div class="step"><span class="step-num">1</span><span class="step-text">Tap Join<br>Telegram</span></div>
+      <div class="step"><span class="step-num">2</span><span class="step-text">Open the<br>channel</span></div>
+      <div class="step"><span class="step-num">3</span><span class="step-text">Tap Join<br>Channel</span></div>
     </div>
-    <p class="timer-caption" id="timerCaption">A one-minute countdown for this visit</p>
-  </section>
-  <p class="description">Join Akash Ki Opinion on Telegram and stay connected with the community.</p>
-  <a class="join" href="https://t.me/+FEXP2QGYabQ3M2Zl" aria-label="Join Akash Ki Opinion Telegram channel">
-    <span class="telegram-icon" aria-hidden="true">➤</span>
-    <span>JOIN CHANNEL</span>
-  </a>
-</main>
-
+  </main>
+  <p class="footer">© 2026 Akash Ki Opinion. All rights reserved.</p>
+  <p class="agency">Ads Managed by <strong>PrimeBoostMedia</strong></p>
+</div>
 <script>
 (function(){
-  var remaining = 60;
-  var timer = document.getElementById('joinTimer');
-  var minutes = document.getElementById('timerMinutes');
-  var seconds = document.getElementById('timerSeconds');
-  var caption = document.getElementById('timerCaption');
-  if(!timer || !minutes || !seconds) return;
+  var remaining=60;
+  var timer=document.getElementById('joinTimer');
+  var minutes=document.getElementById('timerMinutes');
+  var seconds=document.getElementById('timerSeconds');
+  var caption=document.getElementById('timerCaption');
+  if(!timer||!minutes||!seconds)return;
   function render(){
-    var m = Math.floor(remaining / 60);
-    var s = remaining % 60;
-    minutes.textContent = String(m).padStart(2,'0');
-    seconds.textContent = String(s).padStart(2,'0');
-    if(remaining <= 10) timer.classList.add('urgent');
-    if(remaining <= 0){
-      caption.textContent = 'Timer complete — you can still join the community.';
+    minutes.textContent=String(Math.floor(remaining/60)).padStart(2,'0');
+    seconds.textContent=String(remaining%60).padStart(2,'0');
+    if(remaining<=10)timer.classList.add('urgent');
+    if(remaining<=0){
+      caption.textContent='Timer complete — you can still join.';
       clearInterval(tick);
     }
   }
   render();
-  var tick = setInterval(function(){
-    if(remaining > 0) remaining--;
-    render();
-  },1000);
+  var tick=setInterval(function(){if(remaining>0)remaining--;render();},1000);
 })();
 </script>
-
 </body>
 </html>
