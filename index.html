@@ -21,6 +21,16 @@ h1{margin:0 0 8px;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:
 .telegram-icon{font-size:20px;line-height:1}
 @media(max-width:420px){.card{min-height:500px;padding:30px 20px 27px}h1{font-size:25px}.logo{width:118px;height:118px}}
 @media(prefers-reduced-motion:reduce){.join{transition:none}}
+
+.timer-wrap{width:100%;margin:0 0 22px;padding:14px 12px 13px;border:1px solid rgba(34,152,223,.3);border-radius:15px;background:linear-gradient(135deg,rgba(34,152,223,.12),rgba(124,58,237,.1));}
+.timer-label{margin:0 0 8px;color:#bdbdbd;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.timer{display:flex;justify-content:center;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.time-box{min-width:48px;padding:7px 9px;border-radius:9px;background:#111;border:1px solid #343434;color:#fff;font-size:25px;font-weight:800;line-height:1.1;box-shadow:inset 0 1px 5px rgba(255,255,255,.04);transition:color .25s,background .25s,transform .25s}
+.time-colon{font-size:23px;color:#2298df;font-weight:800;animation:colonPulse 1s ease-in-out infinite}
+.timer-caption{margin:8px 0 0;color:#888;font-size:10px}
+.timer.urgent .time-box{color:#ff7777;border-color:rgba(255,80,80,.6);background:#251313;animation:urgentPulse .65s ease-in-out infinite alternate}
+@keyframes colonPulse{50%{opacity:.35}}
+@keyframes urgentPulse{to{transform:scale(1.06);box-shadow:0 0 17px rgba(255,60,60,.24)}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -44,12 +54,47 @@ src="https://www.facebook.com/tr?id=1234010304264876&ev=PageView&noscript=1"
 <main class="card">
   <img class="logo" src="./Aakash.jpg" alt="Akash Ki Opinion logo" loading="eager" decoding="async">
   <h1>Akash Ki Opinion <span class="tm">™</span></h1>
-  <p class="subscribers">Telegram Community</p>
+  <p class="subscribers">Join our Telegram community</p>
+  <section class="timer-wrap" aria-label="One minute countdown">
+    <p class="timer-label">Quick join timer</p>
+    <div class="timer" id="joinTimer" role="timer" aria-live="off">
+      <span class="time-box" id="timerMinutes">01</span><span class="time-colon">:</span><span class="time-box" id="timerSeconds">00</span>
+    </div>
+    <p class="timer-caption" id="timerCaption">A one-minute countdown for this visit</p>
+  </section>
   <p class="description">Join Akash Ki Opinion on Telegram and stay connected with the community.</p>
   <a class="join" href="https://t.me/+FEXP2QGYabQ3M2Zl" aria-label="Join Akash Ki Opinion Telegram channel">
     <span class="telegram-icon" aria-hidden="true">➤</span>
     <span>JOIN CHANNEL</span>
   </a>
 </main>
+
+<script>
+(function(){
+  var remaining = 60;
+  var timer = document.getElementById('joinTimer');
+  var minutes = document.getElementById('timerMinutes');
+  var seconds = document.getElementById('timerSeconds');
+  var caption = document.getElementById('timerCaption');
+  if(!timer || !minutes || !seconds) return;
+  function render(){
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    minutes.textContent = String(m).padStart(2,'0');
+    seconds.textContent = String(s).padStart(2,'0');
+    if(remaining <= 10) timer.classList.add('urgent');
+    if(remaining <= 0){
+      caption.textContent = 'Timer complete — you can still join the community.';
+      clearInterval(tick);
+    }
+  }
+  render();
+  var tick = setInterval(function(){
+    if(remaining > 0) remaining--;
+    render();
+  },1000);
+})();
+</script>
+
 </body>
 </html>
